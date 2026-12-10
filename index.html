@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★中央大学 公式サイト風紹介ページ★ - 行動する知性。CHUO UNIVERSITY</title>
+    <style>
+        /* ==========================================
+           2007年風 レトロWebサイト基本スタイル
+           ※角丸一切なし・MS PGothic・テーブル風枠線
+        ========================================== */
+        * {
+            box-sizing: border-box;
+            border-radius: 0 !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 10px 0 30px 0;
+            background-color: #E4EBF5;
+            /* 2007年によくあった極細ストライプ背景 */
+            background-image: repeating-linear-gradient(
+                0deg,
+                #E4EBF5,
+                #E4EBF5 3px,
+                #DCE5F2 3px,
+                #DCE5F2 4px
+            );
+            font-family: "MS PGothic", "ＭＳ Ｐゴシック", "Osaka", sans-serif;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #222222;
+        }
+
+        /* 標準の青リンク＆ホバー赤リンク */
+        a {
+            color: #0000FF;
+            text-decoration: underline;
+        }
+        a:visited {
+            color: #551A8B;
+        }
+        a:hover {
+            color: #FF0000;
+            background-color: #FFFFCC;
+        }
+
+        /* 800px固定 中央寄せメインコンテナ */
+        .page-wrapper {
+            width: 800px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            border: 2px solid #003366;
+            padding: 6px;
+        }
+
+        /* ヘッダー領域 */
+        .site-header {
+            background: linear-gradient(180deg, #004080 0%, #002244 100%);
+            color: #FFFFFF;
+            border: 1px solid #001122;
+            padding: 10px 12px;
+            margin-bottom: 4px;
+        }
+
+        .header-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px dashed #6699CC;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+        }
+
+        .site-title-box h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px #000000;
+            font-family: "MS PMincho", "ＭＳ Ｐ明朝", serif;
+        }
+
+        .site-title-box .sub-en {
+            font-size: 11px;
+            color: #FFCC00;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 11px;
+            color: #E0EEFF;
+            line-height: 1.4;
+        }
+
+        .header-catch {
+            font-size: 13px;
+            font-weight: bold;
+            color: #FFFFFF;
+            background-color: #990000;
+            border: 1px solid #FF6666;
+            padding: 3px 8px;
+            display: inline-block;
+        }
+
+        /* マーキー（お知らせティッカー） */
+        .marquee-bar {
+            background-color: #FFFFCC;
+            border: 1px solid #CC9900;
+            padding: 3px 6px;
+            margin-bottom: 6px;
+            color: #333333;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* 2カラムレイアウト（左200px + 余白8px + 右576px = 784px + padding16px = 800px） */
+        .main-layout-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .left-sidebar {
+            width: 200px;
+            vertical-align: top;
+            padding-right: 8px;
+        }
+
+        .right-main {
+            width: 584px;
+            vertical-align: top;
+        }
+
+        /* サイドバーのボックス群 */
+        .side-box {
+            border: 1px solid #7F9DB9;
+            background-color: #F7FAFF;
+            margin-bottom: 8px;
+        }
+
+        .side-box-header {
+            background: linear-gradient(180deg, #336699 0%, #003366 100%);
+            color: #FFFFFF;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 4px 6px;
+            border-bottom: 1px solid #002244;
+        }
+
+        .side-menu-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .side-menu-list li {
+            border-bottom: 1px dotted #99B3CC;
+        }
+        .side-menu-list li:last-child {
+            border-bottom: none;
+        }
+
+        .side-menu-list a {
+            display: block;
+            padding: 5px 8px;
+            background-color: #FFFFFF;
+            font-weight: bold;
+            text-decoration: none;
+            color: #0000FF;
+        }
+        .side-menu-list a:hover {
+            background-color: #FFFF99;
+            color: #FF0000;
+            text-decoration: underline;
+        }
+
+        /* アクセスカウンター風ボックス */
+        .counter-box {
+            padding: 8px 6px;
+            text-align: center;
+            background-color: #FFFFFF;
+        }
+
+        .digital-counter {
+            display: inline-block;
+            background-color: #000000;
+            color: #00FF00;
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 2px 6px;
+            border: 2px inset #808080;
+            margin: 4px 0;
+        }
+
+        /* 2007年風ベベルボタン */
+        .retro-btn {
+            font-family: "MS PGothic", sans-serif;
+            font-size: 12px;
+            padding: 3px 8px;
+            background-color: #E0E0E0;
+            border: 2px outset #FFFFFF;
+            color: #000000;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        .retro-btn:hover {
+            background-color: #EAEAEA;
+            color: #990000;
+        }
+        .retro-btn:active,
+        .retro-btn.active {
+            border: 2px inset #808080;
+            background-color: #003366;
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        /* レトロバナー枠 */
+        .retro-banner {
+            display: block;
+            width: 180px;
+            margin: 6px auto;
+            padding: 5px;
+            border: 2px outset #CCCCCC;
+            text-align: center;
+            text-decoration: none !important;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        .banner-red {
+            background: linear-gradient(180deg, #CC0000 0%, #800000 100%);
+            color: #FFFFFF !important;
+        }
+        .banner-navy {
+            background: linear-gradient(180deg, #004080 0%, #001F3F 100%);
+            color: #FFFF99 !important;
+        }
+        .banner-yellow {
+            background: linear-gradient(180deg, #FFFFCC 0%, #FFCC33 100%);
+            color: #660000 !important;
+            border-color: #CC9900;
+        }
+
+        /* 右メインカラムのセクションボックス */
+        .content-section {
+            border: 1px solid #7F9DB9;
+            background-color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+
+        .section-bar {
+            background: linear-gradient(90deg, #003366 0%, #2B6099 70%, #7F9DB9 100%);
+            color: #FFFFFF;
+            padding: 5px 8px;
+            font-size: 14px;
+            font-weight: bold;
+            border-bottom: 2px solid #990000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-bar .en-tag {
+            font-size: 10px;
+            color: #FFFF99;
+            font-weight: normal;
+        }
+
+        .section-body {
+            padding: 8px 10px;
+        }
+
+        /* チカチカ点滅する「NEW!」アイコン */
+        @keyframes blinkNew {
+            0%, 49% {
+                background-color: #FF0000;
+                color: #FFFF00;
+                border-color: #990000;
+            }
+            50%, 100% {
+                background-color: #FFFF00;
+                color: #FF0000;
+                border-color: #FF0000;
+            }
+        }
+        .new-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 0px 3px;
+            border: 1px solid #FF0000;
+            margin-right: 4px;
+            animation: blinkNew 0.9s infinite;
+            vertical-align: middle;
+        }
+
+        /* 新着情報リスト */
+        .news-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 115px;
+            overflow-y: scroll;
+            border: 1px inset #CCCCCC;
+            background-color: #FAFAFA;
+            padding: 4px 6px;
+        }
+        .news-list li {
+            border-bottom: 1px dotted #CCCCCC;
+            padding: 3px 0;
+        }
+        .news-list li:last-child {
+            border-bottom: none;
+        }
+        .news-date {
+            color: #003366;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        /* レトロデータテーブル */
+        .retro-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0;
+            font-size: 12px;
+        }
+        .retro-table th {
+            background-color: #003366;
+            color: #FFFFFF;
+            border: 1px solid #7F9DB9;
+            padding: 5px 6px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .retro-table td {
+            border: 1px solid #7F9DB9;
+            padding: 5px 6px;
+            vertical-align: top;
+        }
+        .retro-table tr:nth-child(even) td {
+            background-color: #F2F6FA;
+        }
+        .retro-table tr:nth-child(odd) td {
+            background-color: #FFFFFF;
+        }
+
+        .highlight-yellow {
+            background-color: #FFFF99;
+            font-weight: bold;
+            padding: 0 2px;
+        }
+
+        /* 沿革タイムライン詳細ボックス */
+        .timeline-display-box {
+            border: 2px inset #7F9DB9;
+            background-color: #F2F6FA;
+            padding: 8px 10px;
+            margin-top: 6px;
+            min-height: 95px;
+        }
+
+        /* 学部グリッド（2列テーブル風カード） */
+        .faculty-grid-retro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .faculty-card-retro {
+            border: 1px solid #7F9DB9;
+            background-color: #FFFFFF;
+            padding: 6px 8px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .faculty-card-retro:hover {
+            background-color: #FFFFCC;
+            border-color: #990000;
+        }
+
+        .faculty-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #CCCCCC;
+            padding-bottom: 3px;
+            margin-bottom: 4px;
+        }
+
+        .faculty-name-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #003366;
+            text-decoration: underline;
+        }
+        .faculty-card-retro:hover .faculty-name-title {
+            color: #FF0000;
+        }
+
+        .campus-tag-retro {
+            font-size: 10px;
+            background-color: #E4EBF5;
+            border: 1px solid #7F9DB9;
+            padding: 1px 4px;
+            color: #003366;
+        }
+
+        /* フォルダ見出し風キャンパスタブ */
+        .folder-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #003366;
+            gap: 2px;
+            margin-bottom: 0;
+        }
+
+        .folder-tab-btn {
+            font-family: "MS PGothic", sans-serif;
+            font-size: 12px;
+            padding: 5px 8px;
+            background-color: #DCE5F2;
+            border: 1px solid #7F9DB9;
+            border-bottom: none;
+            color: #003366;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .folder-tab-btn:hover {
+            background-color: #FFFF99;
+            color: #990000;
+        }
+        .folder-tab-btn.active {
+            background-color: #003366;
+            color: #FFFFFF;
+            border-color: #003366;
+        }
+
+        .folder-panel {
+            border: 1px solid #003366;
+            border-top: none;
+            background-color: #F7FAFF;
+            padding: 8px 10px;
+        }
+
+        /* ページ先頭へ戻るアンカー */
+        .back-to-top {
+            text-align: right;
+            font-size: 11px;
+            margin-top: 6px;
+            padding-top: 4px;
+            border-top: 1px dashed #CCCCCC;
+        }
+
+        /* フッター */
+        .site-footer {
+            margin-top: 8px;
+            border: 1px solid #7F9DB9;
+            background-color: #F2F6FA;
+            padding: 8px;
+            text-align: center;
+            font-size: 11px;
+            color: #444444;
+        }
+
+        /* ==========================================
+           2007年風 別ウィンドウ（ポップアップ窓）ダイアログ
+        ========================================== */
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .popup-overlay.open {
+            display: flex;
+        }
+
+        .win-dialog {
+            width: 520px;
+            max-width: 95vw;
+            background-color: #ECE9D8; /* Windows XPクラシック風グレー */
+            border: 3px outset #FFFFFF;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+            font-family: "MS PGothic", sans-serif;
+            font-size: 12px;
+        }
+
+        .win-title-bar {
+            background: linear-gradient(90deg, #003366 0%, #3A6EA5 100%);
+            color: #FFFFFF;
+            padding: 4px 6px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .win-close-x {
+            background-color: #D4D0C8;
+            border: 2px outset #FFFFFF;
+            color: #000000;
+            font-weight: bold;
+            font-size: 11px;
+            width: 20px;
+            height: 18px;
+            line-height: 14px;
+            text-align: center;
+            cursor: pointer;
+            padding: 0;
+        }
+        .win-close-x:active {
+            border: 2px inset #808080;
+        }
+
+        .win-dialog-body {
+            padding: 10px;
+            background-color: #FFFFFF;
+            margin: 4px;
+            border: 1px inset #808080;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .win-dialog-footer {
+            padding: 6px 10px;
+            text-align: center;
+            background-color: #ECE9D8;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- 800px固定 中央寄せメインコンテナ -->
+    <div class="page-wrapper">
+
+        <!-- ==========================================
+             ヘッダー領域
+        =========================================== -->
+        <header class="site-header">
+            <div class="header-top-row">
+                <div class="site-title-box">
+                    <div class="sub-en">CHUO UNIVERSITY OFFICIAL PORTAL (EST. 1885)</div>
+                    <h1>★ 中央大学 総合案内ホームページ ★</h1>
+                </div>
+                <div class="header-meta">
+                    <div id="last-updated-display">最終更新日：2026年12月10日(木)</div>
+                    <div id="welcome-msg" style="color:#FFFF99; font-weight:bold;">ようこそ！白門の学び舎へ</div>
+                    <div>[ <a href="#sitemap" style="color:#FFFFFF;" onclick="showRetroNotice('サイトマップ：左メニューから各項目へ移動できます。'); return false;">サイトマップ</a> | <a href="#contact" style="color:#FFFFFF;" onclick="showRetroNotice('お問い合わせ：中央大学広報室（代表）までご連絡ください。'); return false;">お問い合わせ</a> ]</div>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="header-catch">建学の精神：「實地應用ノ素ヲ養フ」 ― 行動する知性。Knowledge into Action ―</span>
+                <span style="font-size:11px; color:#CCEEFF;">◆ 創立140年超の伝統と実績 ◆</span>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             <marquee> お知らせティッカー
+        =========================================== -->
+        <div class="marquee-bar">
+            <marquee behavior="scroll" direction="left" scrollamount="4">
+                【お知らせ】中央大学紹介ページへようこそ！1885年（明治18年）英吉利法律学校として創立以来、「行動する知性。」を掲げ8学部・5キャンパスで多彩な教育・研究を展開中！下の「学部紹介」では各学部の詳細ウィンドウが開きます！ぜひご覧ください！！
+            </marquee>
+        </div>
+
+        <!-- ==========================================
+             2カラムレイアウト（左200px / 右584px）
+        =========================================== -->
+        <table class="main-layout-table">
+            <tr>
+                <!-- ==========================================
+                     左サイドバー（幅200px）
+                =========================================== -->
+                <td class="left-sidebar">
+
+                    <!-- アクセスカウンター風ボックス -->
+                    <div class="side-box">
+                        <div class="side-box-header">■ アクセスカウンター</div>
+                        <div class="counter-box">
+                            <div>あなたは</div>
+                            <div class="digital-counter" id="visitor-counter">001885</div>
+                            <div>人目の訪問者です！</div>
+                            <div style="margin-top:4px; font-size:11px;">
+                                <a href="#kiriban" onclick="showRetroNotice('キリ番「1885（創立年）」を踏んだ方は掲示板までご報告ください！'); return false;">★キリ番報告はこちら★</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- メニュー一覧 -->
+                    <div class="side-box">
+                        <div class="side-box-header">■ メインメニュー</div>
+                        <ul class="side-menu-list">
+                            <li><a href="#whats-new">▶ 新着情報 (What's New)</a></li>
+                            <li><a href="#about">▶ 建学の精神・大学概要</a></li>
+                            <li><a href="#figures">▶ 数字で見る中央大学</a></li>
+                            <li><a href="#timeline">▶ 沿革タイムライン</a></li>
+                            <li><a href="#faculties">▶ 学部紹介（全8学部）</a></li>
+                            <li><a href="#campuses">▶ キャンパス案内（5拠点）</a></li>
+                            <li><a href="#highlights">▶ キャリア支援・学生生活</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- お気に入り登録ボタン -->
+                    <div class="side-box">
+                        <div class="side-box-header">■ ブックマーク</div>
+                        <div style="padding:8px; text-align:center; background:#FFFFFF;">
+                            <button type="button" id="bookmark-btn" class="retro-btn" style="width:100%; font-weight:bold;">
+                                ★お気に入りに登録★
+                            </button>
+                            <div style="font-size:10px; color:#666666; margin-top:4px;">
+                                ※いつでもすぐアクセス！
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- おすすめレトロバナー枠 -->
+                    <div class="side-box">
+                        <div class="side-box-header">■ ピックアップ案内</div>
+                        <div style="padding:6px; background:#FFFFFF;">
+                            <a href="#faculties" class="retro-banner banner-red">
+                                【法科の中央】<br>
+                                2023年 法学部<br>
+                                茗荷谷キャンパス移転！
+                            </a>
+                            <a href="#highlights" class="retro-banner banner-navy">
+                                ◆ 資格・公務員試験 ◆<br>
+                                研究棟「炎の塔」＆<br>
+                                圧倒的合格実績！
+                            </a>
+                            <a href="#campuses" class="retro-banner banner-yellow">
+                                緑豊かな多摩＆<br>
+                                最新鋭の都心キャンパス<br>
+                                ＞＞詳細はこちら＜＜
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 推奨環境表示 -->
+                    <div class="side-box">
+                        <div class="side-box-header">■ 推奨閲覧環境</div>
+                        <div style="padding:6px; font-size:11px; background:#FFFFFF; color:#333333;">
+                            当サイトは以下の環境での閲覧を推奨しております。<br>
+                            ・OS: Windows XP / Vista<br>
+                            ・ブラウザ: Internet Explorer 6.0以上<br>
+                            ・画面解像度: 1024×768以上推奨<br>
+                            ・JavaScript: 有効にしてご覧ください
+                        </div>
+                    </div>
+
+                </td>
+
+                <!-- ==========================================
+                     右メインカラム（幅584px）
+                =========================================== -->
+                <td class="right-main">
+
+                    <!-- 1. 新着情報（What's New） -->
+                    <section id="whats-new" class="content-section">
+                        <div class="section-bar">
+                            <span>◆ 新着情報 (What's New)</span>
+                            <span class="en-tag">INFORMATION</span>
+                        </div>
+                        <div class="section-body">
+                            <ul class="news-list">
+                                <li>
+                                    <span class="new-badge">NEW!</span>
+                                    <span class="news-date">2026/12/10</span>
+                                    <a href="#faculties">全8学部（法・経済・商・理工・文・総合政策・国際経営・国際情報）の案内データを公開しました！</a>
+                                </li>
+                                <li>
+                                    <span class="new-badge">NEW!</span>
+                                    <span class="news-date">2026/12/01</span>
+                                    <a href="#campuses">都心キャンパス群（茗荷谷・後楽園・市ヶ谷田町・駿河台）と多摩キャンパスの紹介タブを更新しました。</a>
+                                </li>
+                                <li>
+                                    <span class="news-date">2026/11/15</span>
+                                    <a href="#timeline">1885年「英吉利法律学校」創立からの沿革タイムライン機能を実装しました。</a>
+                                </li>
+                                <li>
+                                    <span class="news-date">2026/11/01</span>
+                                    <a href="#highlights">資格試験研究棟「炎の塔」およびキャリアセンター・体育会情報を掲載しました。</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- 2. 大学概要・建学の精神 -->
+                    <section id="about" class="content-section">
+                        <div class="section-bar">
+                            <span>◆ 建学の精神・白門の伝統</span>
+                            <span class="en-tag">SPIRIT &amp; HERITAGE</span>
+                        </div>
+                        <div class="section-body">
+                            <div style="background-color:#FFFFCC; border:1px solid #CC9900; padding:6px 8px; margin-bottom:8px;">
+                                <strong style="color:#990000; font-size:13px;">ユニバーシティ・メッセージ：「行動する知性。 ― Knowledge into Action ―」</strong><br>
+                                建学の精神：<span class="highlight-yellow">「實地應用ノ素ヲ養フ（実地応用の素を養う）」</span>
+                            </div>
+                            <p style="margin:0 0 6px 0;">
+                                中央大学の歴史は、1885年（明治18年）、増島六一郎ら18人の若き法律家たちが東京・神田錦町に設立した<strong>「英吉利（イギリス）法律学校」</strong>に始まります。
+                            </p>
+                            <p style="margin:0 0 6px 0;">
+                                実社会の問題を解決する力を重視するイギリス法の精神を受け継ぎ、単なる机上の空論ではなく、現場で活きる実践的な知性を磨く教育を貫いています。
+                            </p>
+                            <p style="margin:0;">
+                                かつて駿河台にそびえた白い門に由来する<strong>「白門（はくもん）」</strong>の名は、自由と進取の気風、そして全国・世界で活躍する卒業生たちの強い絆の象徴として、今なお受け継がれています。
+                            </p>
+                            <div class="back-to-top"><a href="#top">▲このページの先頭へ</a></div>
+                        </div>
+                    </section>
+
+                    <!-- 3. 数字で見る中央大学（Key Figures） -->
+                    <section id="figures" class="content-section">
+                        <div class="section-bar">
+                            <span>◆ 数字で見る中央大学</span>
+                            <span class="en-tag">KEY FIGURES</span>
+                        </div>
+                        <div class="section-body">
+                            <table class="retro-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:24%;">項目</th>
+                                        <th style="width:26%;">データ・実績</th>
+                                        <th style="width:50%;">概要説明</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>創立年</strong></td>
+                                        <td><span class="highlight-yellow" style="font-size:14px; color:#990000;">1885年</span>（140年超の伝統）</td>
+                                        <td>英吉利法律学校として創立以来、日本の法曹界・経済界・官界を支える人材を育成。</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>学部構成</strong></td>
+                                        <td><span class="highlight-yellow" style="font-size:14px; color:#003366;">全8学部</span>（文理融合）</td>
+                                        <td>法・経済・商・理工・文・総合政策・国際経営・国際情報の8学部で多彩な知が交差。</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>キャンパス</strong></td>
+                                        <td><span class="highlight-yellow" style="font-size:14px; color:#003366;">都心＆多摩 5拠点</span></td>
+                                        <td>緑豊かな多摩と、茗荷谷・後楽園・市ヶ谷田町・駿河台の都心エリアが有機的に連携。</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>資格・公務員</strong></td>
+                                        <td><span class="highlight-yellow" style="font-size:14px; color:#990000;">国内トップ級実績</span></td>
+                                        <td>司法試験・公認会計士・国家公務員試験において、毎年全国屈指の合格実績を誇る。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="back-to-top"><a href="#top">▲このページの先頭へ</a></div>
+                        </div>
+                    </section>
+
+                    <!-- 4. 沿革タイムライン（インタラクティブ切り替え） -->
+                    <section id="timeline" class="content-section">
+                        <div class="section-bar">
+                            <span>◆ 中央大学 沿革タイムライン</span>
+                            <span class="en-tag">HISTORY TIMELINE</span>
+                        </div>
+                        <div class="section-body">
+                            <div style="margin-bottom:6px; font-weight:bold; color:#003366;">
+                                ▼ 年代ボタンをクリックすると、下の枠内に歴史の詳細が表示されます：
+                            </div>
+                            <div id="timeline-buttons" style="display:flex; flex-wrap:wrap; gap:4px;">
+                                <!-- JSで年代ベベルボタンを生成 -->
+                            </div>
+                            <div id="timeline-display" class="timeline-display-box">
+                                <!-- JSで詳細テキストを表示 -->
+                            </div>
+                            <div class="back-to-top"><a href="#top">▲このページの先頭へ</a></div>
+                        </div>
+                    </section>
+
+                    <!-- 5. 全8学部紹介（カテゴリ絞り込み＋別ウィンドウ風ポップアップ） -->
+                    <section id="faculties" class="content-section">
+                        <div class="section-bar">
+                            <span>◆ 学部紹介（全8学部）</span>
+                            <span class="en-tag">FACULTIES</span>
+                        </div>
+                        <div class="section-body">
+                            <div style="margin-bottom:6px;">
+                                <strong>【分野別絞り込み】</strong>
+                                <span id="faculty-filter-buttons" style="display:inline-flex; flex-wrap:wrap; gap:4px; margin-left:4px;">
+                                    <button type="button" class="retro-btn active" data-filter="all">すべて (8)</button>
+                                    <button type="button" class="retro-btn" data-filter="humanities">法・経済・商・文</button>
+                                    <button type="button" class="retro-btn" data-filter="global">国際・政策</button>
+                                    <button type="button" class="retro-btn" data-filter="science">理工</button>
+                                </span>
+                            </div>
+                            <div style="font-size:11px; color:#990000; font-weight:bold;">
+                                ※各学部ボックスをクリックすると、別ウィンドウ風ダイアログで「学びの特徴」「主な進路」が開きます！
+                            </div>
+
+                            <div id="faculty-grid" class="faculty-grid-retro">
+                                <!-- JSで8学部カードを生成 -->
+                            </div>
+                            <div class="back-to-top"><a href="#top">▲このページの先頭へ</a></div>
+                        </div>
+                    </section>
+
+                    <!-- 6. 5キャンパス案内（フォルダ見出し風タブ切り替え） -->
+                    <section id="campuses" class="content-section">
+                        <div class="section-bar">
+                            <span>◆ キャンパス案内（全5キャンパス）</span>
+                            <span class="en-tag">CAMPUSES</span>
+                        </div>
+                        <div class="section-body">
+                            <div style="margin-bottom:6px; font-size:11px; color:#333333;">
+                                ▼ キャンパス名のタブをクリックして切り替えてください：
+                            </div>
+                            <div id="campus-tabs" class="folder-tabs">
+                                <!-- JSでフォルダタブを生成 -->
+                            </div>
+                            <div id="campus-panel" class="folder-panel">
+                                <!-- JSでキャンパス詳細を表示 -->
+                            </div>
+                            <div class="back-to-top"><a href="#top">▲このページの先頭へ</a></div>
+                        </div>
+                    </section>
+
+                    <!-- 7. キャリア支援・学生生活（Highlights） -->
+                    <section id="highlights" class="content-section">
+                        <div class="section-bar">
+                            <span>◆ キャリア支援・学生生活</span>
+                            <span class="en-tag">CAREER &amp; CAMPUS LIFE</span>
+                        </div>
+                        <div class="section-body">
+                            <table class="retro-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:30%;">サポート・活動分野</th>
+                                        <th style="width:70%;">詳細内容</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>「炎の塔」と難関資格サポート</strong></td>
+                                        <td>「法科の中央」を象徴する研究棟「炎の塔」をはじめ、司法試験・公認会計士・国家公務員を目指す学生のための専用研究室や講座を完備。先輩合格者が後輩を指導する伝統が息づいています。</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>キャリアセンターの就職支援</strong></td>
+                                        <td>低年次からのキャリアデザイン講座、業界別のインターンシップ支援、経験豊富なスタッフによる個別面談を実施。全国の「白門」OB・OGネットワークも強力な後押しとなります。</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>箱根駅伝・体育会・サークル</strong></td>
+                                        <td>最多優勝記録を持つ箱根駅伝の陸上競技部をはじめ、全国トップレベルの競技力を誇る体育会各部や、学術・文化・音楽など数百におよぶ公認サークルが活発に活動しています。</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>国際交流プログラム</strong></td>
+                                        <td>世界各国の協定校との交換留学、短期語学研修、海外インターンシップなど多彩なプログラムを用意。キャンパス内でも留学生と交流できる国際教育寮やグローバルラウンジが充実しています。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="back-to-top"><a href="#top">▲このページの先頭へ</a></div>
+                        </div>
+                    </section>
+
+                </td>
+            </tr>
+        </table>
+
+        <!-- ==========================================
+             フッター領域
+        =========================================== -->
+        <footer class="site-footer">
+            <div style="margin-bottom:4px;">
+                [ <a href="#top">トップページ</a> | <a href="#about">建学の精神</a> | <a href="#figures">数字で見る中大</a> | <a href="#timeline">沿革</a> | <a href="#faculties">学部紹介</a> | <a href="#campuses">キャンパス案内</a> | <a href="#highlights">キャリア・学生生活</a> ]
+            </div>
+            <div>
+                ※このページは中央大学の魅力を紹介するページです。<br>
+                Copyright (C) 1885-2026 Chuo University Introduction Page. All Rights Reserved.
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ==========================================
+         2007年風 別ウィンドウ（ポップアップ窓）ダイアログ
+    =========================================== -->
+    <div id="retro-popup-overlay" class="popup-overlay" role="dialog" aria-modal="true">
+        <div class="win-dialog">
+            <div class="win-title-bar">
+                <span id="popup-win-title">■ 学部詳細情報 - Microsoft Internet Explorer</span>
+                <button type="button" id="popup-close-x" class="win-close-x" title="閉じる">×</button>
+            </div>
+            <div class="win-dialog-body" id="popup-win-body">
+                <!-- JSで動的に内容を挿入 -->
+            </div>
+            <div class="win-dialog-footer">
+                <button type="button" id="popup-close-btn" class="retro-btn" style="padding:4px 20px; font-weight:bold;">
+                    ウィンドウを閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JavaScript（全インタラクティブ機能）
+    =========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ------------------------------------------
+            // 1. ヘッダー日付・訪問者カウンター風演出
+            // ------------------------------------------
+            const updatedEl = document.getElementById('last-updated-display');
+            const now = new Date();
+            const days = ['日', '月', '火', '水', '木', '金', '土'];
+            const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日(${days[now.getDay()]})`;
+            if (updatedEl) {
+                updatedEl.textContent = `最終更新日：${dateStr}`;
+            }
+
+            // アクセスカウンター（セッションごとに少し増えるレトロ演出）
+            const counterEl = document.getElementById('visitor-counter');
+            if (counterEl) {
+                let count = 1885;
+                try {
+                    const saved = sessionStorage.getItem('chuo_retro_hits');
+                    if (saved) {
+                        count = parseInt(saved, 10) + 1;
+                    }
+                    sessionStorage.setItem('chuo_retro_hits', String(count));
+                } catch (e) {
+                    // storage制限時はデフォルト値
+                }
+                counterEl.textContent = String(count).padStart(6, '0');
+            }
+
+            // お気に入り登録ボタン（レトロ通知ダイアログ＆alert風）
+            const bookmarkBtn = document.getElementById('bookmark-btn');
+            if (bookmarkBtn) {
+                bookmarkBtn.addEventListener('click', () => {
+                    showRetroNotice('Ctrl+Dでお気に入りに登録してください！\n');
+                });
+            }
+
+            // ------------------------------------------
+            // 2. 沿革タイムラインデータ＆年代切り替え
+            // ------------------------------------------
+            const timelineData = [
+                {
+                    year: '1885年',
+                    era: '明治18年',
+                    title: '英吉利（イギリス）法律学校を創立',
+                    place: '東京・神田錦町',
+                    desc: '増島六一郎ら18名の若き法律家が、実社会に役立つ法学教育を目指して「英吉利法律学校」を設立。ここから建学の精神「實地應用ノ素ヲ養フ」の歴史が始まりました。'
+                },
+                {
+                    year: '1905年',
+                    era: '明治38年',
+                    title: '「中央大学」と改称',
+                    place: '東京・神田駿河台',
+                    desc: '東京法学院大学を経て、1905年（明治38年）に「中央大学」と改称。経済学科の増設などを通じて、法学のみならず広く社会科学を究める総合大学への礎を築きました。'
+                },
+                {
+                    year: '1920年',
+                    era: '大正9年',
+                    title: '大学令による大学に昇格',
+                    place: '旧制大学昇格',
+                    desc: '1920年（大正9年）、大学令に基づく旧制大学として認可され、法学部・経済学部・商学部および大学院を設置。日本の高等教育機関としてさらなる飛躍を遂げました。'
+                },
+                {
+                    year: '1978年',
+                    era: '昭和53年',
+                    title: '多摩キャンパス開校',
+                    place: '東京都八王子市',
+                    desc: '文系学部を東京都八王子市の広大な多摩キャンパスへ移転。充実した中央図書館や研究棟「炎の塔」、スポーツ施設を備え、多くの学生が集う緑豊かな知の拠点が誕生しました。'
+                },
+                {
+                    year: '2023年',
+                    era: '令和5年',
+                    title: '茗荷谷キャンパス・駿河台キャンパス開校',
+                    place: '東京都文京区・千代田区',
+                    desc: '文京区・茗荷谷に最新設備を備えた都心キャンパスを開校し法学部が移転。さらに神田駿河台に新たな駿河台キャンパスを開校し、後楽園・市ヶ谷田町と連携した「都心キャンパス群」が完成しました。'
+                }
+            ];
+
+            const timelineBtnsContainer = document.getElementById('timeline-buttons');
+            const timelineDisplay = document.getElementById('timeline-display');
+
+            function renderTimeline(activeIndex) {
+                timelineBtnsContainer.innerHTML = '';
+                timelineData.forEach((item, index) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'retro-btn' + (index === activeIndex ? ' active' : '');
+                    btn.textContent = `${item.year} (${item.era})`;
+                    btn.addEventListener('click', () => renderTimeline(index));
+                    timelineBtnsContainer.appendChild(btn);
+                });
+
+                const current = timelineData[activeIndex];
+                timelineDisplay.innerHTML = `
+                    <div style="border-bottom:1px solid #7F9DB9; padding-bottom:4px; margin-bottom:6px;">
+                        <span style="background:#990000; color:#FFFFFF; font-weight:bold; padding:1px 6px; margin-right:6px;">${current.year}（${current.era}）</span>
+                        <strong style="font-size:14px; color:#003366;">${current.title}</strong>
+                        <span style="font-size:11px; color:#555555; margin-left:6px;">[場所：${current.place}]</span>
+                    </div>
+                    <p style="margin:0; line-height:1.5;">${current.desc}</p>
+                `;
+            }
+
+            renderTimeline(0);
+
+            // ------------------------------------------
+            // 3. 全8学部データ＆カテゴリ絞り込み・ポップアップ窓
+            // ------------------------------------------
+            const facultiesData = [
+                {
+                    id: 'law',
+                    name: '法学部',
+                    en: 'Faculty of Law',
+                    category: 'humanities',
+                    campus: '茗荷谷キャンパス',
+                    catch: '「法科の中央」の伝統を継ぐ、リーガルマインドの殿堂',
+                    summary: '法律・国際企業関係法・政治の3学科を擁し、法曹界や官界、ビジネス界で活躍する人材を育成。',
+                    features: [
+                        '2023年開校の都心・茗荷谷キャンパスで、実社会に近い環境で学ぶ',
+                        '法職講座や少人数ゼミによる徹底した実践的リーガル教育',
+                        '法科大学院との連携による一貫教育プログラム（法曹コース）'
+                    ],
+                    careers: '裁判官・検察官・弁護士などの法曹、国家・地方公務員、大手金融・商社・メーカーの法務部門など'
+                },
+                {
+                    id: 'economics',
+                    name: '経済学部',
+                    en: 'Faculty of Economics',
+                    category: 'humanities',
+                    campus: '多摩キャンパス',
+                    catch: '世界と日本の経済を読み解き、未来をデザインする',
+                    summary: '経済・経済情報システム・国際経済・公共環境経済の4学科で、理論とデータ分析力を実践的に学ぶ。',
+                    features: [
+                        'データサイエンスと経済理論を融合した実践的なカリキュラム',
+                        '1年次からの少人数演習と、海外フィールドワークの充実',
+                        '金融・公共政策・環境問題まで幅広い社会課題にアプローチ'
+                    ],
+                    careers: '銀行・証券・保険などの金融機関、コンサルティング、IT企業、公務員、シンクタンクなど'
+                },
+                {
+                    id: 'commerce',
+                    name: '商学部',
+                    en: 'Faculty of Commerce',
+                    category: 'humanities',
+                    campus: '多摩キャンパス',
+                    catch: '実学の精神でビジネスの最前線を牽引する',
+                    summary: '経営・会計・商業貿易・金融の4学科を設置。公認会計士試験での圧倒的実績と実践的ビジネス教育が魅力。',
+                    features: [
+                        '「プログラム科目」で企業と連携した課題解決型学習（PBL）を展開',
+                        '公認会計士・税理士などの高度専門資格取得を強力にバックアップ',
+                        'マーケティングからグローバル金融まで実務直結の学び'
+                    ],
+                    careers: '監査法人（公認会計士）、総合商社、メーカー、金融機関、広告・マーケティング企業など'
+                },
+                {
+                    id: 'science',
+                    name: '理工学部',
+                    en: 'Faculty of Science and Engineering',
+                    category: 'science',
+                    campus: '後楽園キャンパス',
+                    catch: '都心の最先端拠点で、科学技術の未来を切り拓く',
+                    summary: '数学・物理・都市環境・精密機械・電気電子・応用化学・ビジネスデータサイエンス・情報工・生命科学・人間総合理工の10学科。',
+                    features: [
+                        '都心・後楽園キャンパスを拠点とした活発な産学官連携研究',
+                        '学部生から最先端の研究室に所属し、国際学会発表なども多数',
+                        '理工学の専門性とグローバルな発信力を兼ね備えた技術者を育成'
+                    ],
+                    careers: '大手電機・自動車・化学・製薬メーカー、IT・通信企業、建設・インフラ、大学院進学など'
+                },
+                {
+                    id: 'letters',
+                    name: '文学部',
+                    en: 'Faculty of Letters',
+                    category: 'humanities',
+                    campus: '多摩キャンパス',
+                    catch: '人間の知と文化を深く探究し、多様な世界を理解する',
+                    summary: '人文社会学科に13専攻を設置。文学・歴史・哲学・心理学・社会学・教育学など幅広い学問領域を網羅。',
+                    features: [
+                        '13の専門領域を横断して学べる柔軟なカリキュラム構成',
+                        '少人数制のゼミナールで培う高度な読解力・論理的思考力・表現力',
+                        '教員免許、学芸員、司書、公認心理師（受験資格）など多彩な資格対応'
+                    ],
+                    careers: 'マスコミ・出版・広告、教育機関（教員）、公務員、IT・サービス業、一般企業企画職など'
+                },
+                {
+                    id: 'policy',
+                    name: '総合政策学部',
+                    en: 'Faculty of Policy Studies',
+                    category: 'global',
+                    campus: '多摩キャンパス',
+                    catch: '「政策」と「文化」の両面から、地球規模の課題を解決する',
+                    summary: '政策科学科と国際政策文化学科の2学科。法学・政治学・経済学から異文化理解まで学際的に学ぶ。',
+                    features: [
+                        '英語に加え、アジア・欧州の多様な言語を徹底的に習得',
+                        'フィールドスタディを通じて国内外の社会課題の現場を体感',
+                        '文理や学問の枠を超えた多角的な政策立案能力を養成'
+                    ],
+                    careers: '国際機関・NGO、国家・地方公務員、グローバル企業、航空・旅行、メディア・コンサルなど'
+                },
+                {
+                    id: 'global-management',
+                    name: '国際経営学部',
+                    en: 'Faculty of Global Management',
+                    category: 'global',
+                    campus: '多摩キャンパス',
+                    catch: '世界を舞台に活躍するグローバルビジネスリーダーへ',
+                    summary: '開講科目の約7割を英語で実施。経営学の専門知識と高度な実践英語力、異文化コミュニケーション力を磨く。',
+                    features: [
+                        '英語による少人数ディスカッション中心のアクティブ・ラーニング',
+                        '海外留学や海外インターンシップを推奨するグローバル環境',
+                        '多国籍な教員陣と留学生が共に学ぶダイバーシティあふれる空間'
+                    ],
+                    careers: '外資系企業、総合商社、グローバルメーカー、コンサルティングファーム、金融機関など'
+                },
+                {
+                    id: 'global-informatics',
+                    name: '国際情報学部',
+                    en: 'Faculty of Global Informatics',
+                    category: 'global',
+                    campus: '市ヶ谷田町キャンパス',
+                    catch: '「情報の仕組み」と「情報の法学」を融合する新時代の学び',
+                    summary: '情報技術（IT・AI・データ）と法学・倫理の両面を学び、デジタル社会のルールメイカーを育成。',
+                    features: [
+                        '都心・市ヶ谷田町キャンパスでIT企業や官公庁と密接に連携',
+                        'プログラミングやデータ分析と、サイバー法・知的財産法を同時に習得',
+                        'グローバルな情報社会における課題解決能力を実践的に養成'
+                    ],
+                    careers: 'IT・メガベンチャー、コンサルティング、通信・メディア、大手企業のDX推進部門など'
+                }
+            ];
+
+            const facultyGrid = document.getElementById('faculty-grid');
+            const filterBtns = document.querySelectorAll('#faculty-filter-buttons .retro-btn');
+
+            function renderFaculties(filter = 'all') {
+                facultyGrid.innerHTML = '';
+                const filtered = filter === 'all'
+                    ? facultiesData
+                    : facultiesData.filter(f => f.category === filter);
+
+                filtered.forEach(faculty => {
+                    const card = document.createElement('div');
+                    card.className = 'faculty-card-retro';
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+                    card.innerHTML = `
+                        <div>
+                            <div class="faculty-card-top">
+                                <span class="faculty-name-title">■ ${faculty.name}</span>
+                                <span class="campus-tag-retro">${faculty.campus}</span>
+                            </div>
+                            <div style="font-size:10px; color:#666666; margin-bottom:3px;">${faculty.en}</div>
+                            <div style="font-weight:bold; color:#990000; margin-bottom:4px;">${faculty.catch}</div>
+                            <div style="color:#333333; margin-bottom:6px;">${faculty.summary}</div>
+                        </div>
+                        <div style="text-align:right; font-size:11px;">
+                            <span style="color:#0000FF; text-decoration:underline; font-weight:bold;">＞＞詳細ウィンドウを開く</span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openRetroFacultyPopup(faculty));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openRetroFacultyPopup(faculty);
+                        }
+                    });
+                    facultyGrid.appendChild(card);
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderFaculties(btn.dataset.filter);
+                });
+            });
+
+            renderFaculties('all');
+
+            // ------------------------------------------
+            // 4. 2007年風 別ウィンドウ（ポップアップ窓）制御
+            // ------------------------------------------
+            const popupOverlay = document.getElementById('retro-popup-overlay');
+            const popupWinTitle = document.getElementById('popup-win-title');
+            const popupWinBody = document.getElementById('popup-win-body');
+            const popupCloseX = document.getElementById('popup-close-x');
+            const popupCloseBtn = document.getElementById('popup-close-btn');
+
+            function openRetroFacultyPopup(faculty) {
+                popupWinTitle.textContent = `■ 中央大学 ${faculty.name} 詳細案内 - Microsoft Internet Explorer`;
+                const featuresHtml = faculty.features.map(f => `<li style="margin-bottom:4px;">・${f}</li>`).join('');
+
+                popupWinBody.innerHTML = `
+                    <div style="background:#003366; color:#FFFFFF; padding:6px 8px; margin-bottom:8px;">
+                        <div style="font-size:11px; color:#FFFF99;">${faculty.en} / 設置場所：${faculty.campus}</div>
+                        <div style="font-size:16px; font-weight:bold;">中央大学 ${faculty.name}</div>
+                    </div>
+                    <div style="background:#FFFFCC; border:1px solid #CC9900; padding:5px 8px; margin-bottom:8px; font-weight:bold; color:#990000;">
+                        ★ ${faculty.catch}
+                    </div>
+                    <p style="margin:0 0 8px 0;">${faculty.summary}</p>
+                    <table class="retro-table">
+                        <tr>
+                            <th style="width:28%;">主な学びの特徴</th>
+                            <td>
+                                <ul style="list-style:none; margin:0; padding:0;">
+                                    ${featuresHtml}
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>主な進路・キャリア</th>
+                            <td>${faculty.careers}</td>
+                        </tr>
+                        <tr>
+                            <th>キャンパス</th>
+                            <td><strong>${faculty.campus}</strong></td>
+                        </tr>
+                    </table>
+                `;
+                popupOverlay.classList.add('open');
+            }
+
+            // 共通レトロ通知ダイアログ（alert()禁止ルール対応）
+            window.showRetroNotice = function(message) {
+                popupWinTitle.textContent = '■ システムメッセージ - Microsoft Internet Explorer';
+                const formatted = message.replace(/\n/g, '<br>');
+                popupWinBody.innerHTML = `
+                    <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 4px;">
+                        <div style="width:32px; height:32px; background:#003366; color:#FFFF00; font-weight:bold; font-size:20px; display:flex; align-items:center; justify-content:center; border:2px outset #FFFFFF; shrink:0;">
+                            i
+                        </div>
+                        <div style="font-size:13px; line-height:1.5; color:#000000;">
+                            ${formatted}
+                        </div>
+                    </div>
+                `;
+                popupOverlay.classList.add('open');
+            };
+
+            function closeRetroPopup() {
+                popupOverlay.classList.remove('open');
+            }
+
+            popupCloseX.addEventListener('click', closeRetroPopup);
+            popupCloseBtn.addEventListener('click', closeRetroPopup);
+            popupOverlay.addEventListener('click', (e) => {
+                if (e.target === popupOverlay) {
+                    closeRetroPopup();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && popupOverlay.classList.contains('open')) {
+                    closeRetroPopup();
+                }
+            });
+
+            // ------------------------------------------
+            // 5. 5キャンパス案内（フォルダ見出し風タブ切り替え）
+            // ------------------------------------------
+            const campusesData = [
+                {
+                    id: 'tama',
+                    name: '多摩キャンパス',
+                    area: '東京都八王子市',
+                    station: '多摩モノレール「中央大学・明星大学駅」直結 / 京王動物園線「多摩動物公園駅」徒歩約10分',
+                    faculties: '経済学部・商学部・文学部・総合政策学部・国際経営学部',
+                    catch: '広大な緑と充実した施設が調和する、知と交流のメインキャンパス',
+                    desc: '東京ドーム約11個分の広大な敷地に、中央図書館、研究棟「炎の塔」、グローバル館、巨大な学生食堂「ヒルトップ」、最新スポーツ施設が集結。自然豊かな環境で学業と課外活動に打ち込める理想的なキャンパスです。'
+                },
+                {
+                    id: 'myogadani',
+                    name: '茗荷谷キャンパス',
+                    area: '東京都文京区',
+                    station: '東京メトロ丸ノ内線「茗荷谷駅」徒歩1分',
+                    faculties: '法学部・法学研究科',
+                    catch: '2023年開校。文教地区の中心に誕生した法学部の新たな都心拠点',
+                    desc: '駅徒歩1分の抜群のアクセスを誇る最新鋭の都市型キャンパス。模擬法廷や充実したラーニングコモンズを備え、都心の法曹界・官公庁・企業との距離の近さを活かした実践的な学びを展開します。'
+                },
+                {
+                    id: 'korakuen',
+                    name: '後楽園キャンパス',
+                    area: '東京都文京区',
+                    station: '東京メトロ丸ノ内線・南北線「後楽園駅」徒歩約5分 / 都営地下鉄「春日駅」徒歩約6分',
+                    faculties: '理工学部・理工学研究科',
+                    catch: '都心のアクセスを活かし、最先端の科学技術を発信する理工学拠点',
+                    desc: '都心の一等地に位置し、5路線が利用可能な好立地。最先端の研究設備と実験室が整い、企業や研究機関との共同研究・産学連携が日常的に行われる活気あるサイエンス＆エンジニアリング拠点です。'
+                },
+                {
+                    id: 'ichigaya',
+                    name: '市ヶ谷田町キャンパス',
+                    area: '東京都新宿区',
+                    station: '東京メトロ有楽町線・南北線「市ケ谷駅」6番出口正面 / JR中央・総武線「市ケ谷駅」徒歩約5分',
+                    faculties: '国際情報学部',
+                    catch: '情報×法の融合領域を探究する、スマート＆スタイリッシュな都心拠点',
+                    desc: 'IT企業や官公庁が集積する都心・市ヶ谷に立地。ICTを活用した先進的な教室やスタジオを備え、情報技術と法学・ガバナンスを掛け合わせた新しい時代の学びを体現しています。'
+                },
+                {
+                    id: 'surugadai',
+                    name: '駿河台キャンパス',
+                    area: '東京都千代田区',
+                    station: 'JR中央・総武線「御茶ノ水駅」徒歩約3分 / 東京メトロ千代田線「新御茶ノ水駅」徒歩約3分',
+                    faculties: '法科大学院（ロースクール）・戦略経営研究科（ビジネススクール）',
+                    catch: '「白門」発祥の地・神田駿河台にそびえる専門職大学院の拠点',
+                    desc: '中央大学のルーツである神田・駿河台エリアに位置し、高度な専門職業人を養成する法科大学院とビジネススクールを設置。社会人の学び直しや法曹育成の中核を担う洗練されたキャンパスです。'
+                }
+            ];
+
+            const campusTabsContainer = document.getElementById('campus-tabs');
+            const campusPanelContainer = document.getElementById('campus-panel');
+
+            function renderCampus(activeIndex) {
+                campusTabsContainer.innerHTML = '';
+                campusesData.forEach((campus, index) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'folder-tab-btn' + (index === activeIndex ? ' active' : '');
+                    btn.textContent = campus.name;
+                    btn.addEventListener('click', () => renderCampus(index));
+                    campusTabsContainer.appendChild(btn);
+                });
+
+                const c = campusesData[activeIndex];
+                campusPanelContainer.innerHTML = `
+                    <div style="background:#003366; color:#FFFFFF; padding:5px 8px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="font-size:14px;">■ ${c.name}（${c.area}）</strong>
+                        <span style="font-size:11px; color:#FFFF99;">CHUO UNIV. CAMPUS GUIDE</span>
+                    </div>
+                    <div style="background:#FFFFCC; border:1px solid #CC9900; padding:4px 8px; margin-bottom:6px; font-weight:bold; color:#990000;">
+                        ★ ${c.catch}
+                    </div>
+                    <p style="margin:0 0 8px 0; line-height:1.5;">${c.desc}</p>
+                    <table class="retro-table" style="margin:0;">
+                        <tr>
+                            <th style="width:26%;">所在地エリア</th>
+                            <td>${c.area}</td>
+                        </tr>
+                        <tr>
+                            <th>最寄り駅・アクセス</th>
+                            <td>${c.station}</td>
+                        </tr>
+                        <tr>
+                            <th>設置学部・研究科</th>
+                            <td><strong>${c.faculties}</strong></td>
+                        </tr>
+                    </table>
+                `;
+            }
+
+            renderCampus(0);
+        });
+    </script>
+</body>
+</html>
